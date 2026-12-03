@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelune</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud">
+      <h1 class="brand">Aurelune</h1>
+      <div class="hud-stats">
+        <span id="move-count">Moves: 0</span>
+        <span id="timer">Time: 0:00</span>
+      </div>
+      <div class="hud-actions">
+        <button type="button" id="btn-music" aria-pressed="false" title="Toggle music">Music</button>
+        <button type="button" id="btn-new">New Game</button>
+        <button type="button" id="btn-undo">Undo</button>
+      </div>
+    </header>
+    <canvas id="game-canvas"></canvas>
+    <div id="win-banner" class="win-banner hidden" role="dialog" aria-labelledby="win-title">
+      <div class="win-card">
+        <h2 id="win-title">The veil lifts — you win!</h2>
+        <p id="win-detail"></p>
+        <button type="button" id="btn-win-new">Play Again</button>
+      </div>
+    </div>
+  </div>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
