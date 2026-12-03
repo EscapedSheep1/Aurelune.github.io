@@ -2,6 +2,8 @@
 
 A mystical, whimsical 3D Klondike solitaire game built with HTML5 and Three.js. Point-and-click play with an original fairy-tale card deck.
 
+**Play online:** [escapedsheep1.github.io/Aurelune.github.io](https://escapedsheep1.github.io/Aurelune.github.io/)
+
 ## Play locally
 
 ES modules need a static server (`file://` will not load).
