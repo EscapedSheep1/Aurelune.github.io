@@ -62,15 +62,15 @@ function Draw-Corners($G, $W, $H, $rank, $suit) {
   $color = Get-SuitColor $suit
   $sym = Get-SuitSymbol $suit
   $brush = New-Object System.Drawing.SolidBrush $color
-  $fontRank = New-Object System.Drawing.Font 'Georgia', 36, ([System.Drawing.FontStyle]::Bold)
-  $fontSym = New-Object System.Drawing.Font 'Segoe UI Symbol', 28
-  $G.DrawString($rank, $fontRank, $brush, 34, 30)
-  $G.DrawString([string]$sym, $fontSym, $brush, 36, 78)
+  $fontRank = New-Object System.Drawing.Font 'Georgia', 54, ([System.Drawing.FontStyle]::Bold)
+  $fontSym = New-Object System.Drawing.Font 'Segoe UI Symbol', 44
+  $G.DrawString($rank, $fontRank, $brush, 28, 24)
+  $G.DrawString([string]$sym, $fontSym, $brush, 30, 88)
   $state = $G.Save()
-  $G.TranslateTransform(($W - 34), ($H - 30))
+  $G.TranslateTransform(($W - 28), ($H - 24))
   $G.RotateTransform(180)
   $G.DrawString($rank, $fontRank, $brush, 0, 0)
-  $G.DrawString([string]$sym, $fontSym, $brush, 2, 48)
+  $G.DrawString([string]$sym, $fontSym, $brush, 2, 64)
   $G.Restore($state)
   $brush.Dispose(); $fontRank.Dispose(); $fontSym.Dispose()
 }
@@ -112,8 +112,8 @@ foreach ($suit in @('S', 'H', 'D', 'C')) {
     Draw-Corners $G $W $H "$n" $suit
     $color = Get-SuitColor $suit
     $layout = Get-PipLayout $n
-    $left = 70; $top = 110; $cw = $W - 140; $ch = $H - 220
-    $size = if ($n -ge 8) { 36 } else { 44 }
+    $left = 60; $top = 130; $cw = $W - 120; $ch = $H - 260
+    $size = if ($n -ge 9) { 58 } elseif ($n -ge 7) { 66 } else { 78 }
     foreach ($p in $layout) {
       Draw-SuitAt $G ($left + $p[0] * $cw) ($top + $p[1] * $ch) $size $suit $color
     }
